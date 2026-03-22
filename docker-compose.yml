@@ -1,0 +1,14 @@
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-kotlin-pro
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=admin123
+      - MYSQL_DATABASE=usuarios_db
+    volumes:
+      - data_kotlin:/var/lib/mysql
+
+volumes:
+  data_kotlin:

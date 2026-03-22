@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios</title>
+    <style>
+        body { background-color: #f0f2f5; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+        .container { background: white; padding: 20px; border: 3px solid #000; border-radius: 10px; box-shadow: 8px 8px 0px #000; width: 90%; max-width: 700px; }
+        .form-group { display: flex; gap: 10px; margin-bottom: 25px; padding: 15px; border: 2px solid #000; background: #e9ecef; }
+        input { padding: 10px; border: 2px solid #000; flex: 1; }
+        button { padding: 10px 20px; border: 2px solid #000; cursor: pointer; font-weight: bold; }
+        .btn-save { background: #28a745; color: white; }
+        .btn-edit { background: #ffc107; color: black; }
+        .btn-delete { background: #dc3545; color: white; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 2px solid #000; padding: 12px; text-align: left; }
+        th { background: #212529; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Gestión de Usuarios</h2>
+
+    <form th:action="@{/usuarios/guardar}" method="post" class="form-group">
+        <input type="hidden" name="id" id="userId">
+        <input type="text" name="nombre" id="nombre" placeholder="Nombre" required>
+        <input type="text" name="apellido" id="apellido" placeholder="Apellido" required>
+        <button type="submit" id="btnAccion" class="btn-save">Guardar</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${usuarios}">
+            <td th:text="${u.id}"></td>
+            <td th:text="${u.nombre}"></td>
+            <td th:text="${u.apellido}"></td>
+            <td>
+                <button type="button" class="btn-edit"
+                        th:data-id="${u.id}"
+                        th:data-nombre="${u.nombre}"
+                        th:data-apellido="${u.apellido}"
+                        onclick="prepararEdicion(this)">
+                    Modificar
+                </button>
+
+                <a th:href="@{/usuarios/eliminar/{id}(id=${u.id})}" onclick="return confirm('¿Borrar?')">
+                    <button class="btn-delete">Eliminar</button>
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function prepararEdicion(boton) {
+        // Leemos los datos desde el botón que recibió el clic
+        document.getElementById('userId').value = boton.getAttribute('data-id');
+        document.getElementById('nombre').value = boton.getAttribute('data-nombre');
+        document.getElementById('apellido').value = boton.getAttribute('data-apellido');
+
+        const btn = document.getElementById('btnAccion');
+        btn.textContent = "Actualizar";
+        btn.style.background = "#ffc107";
+        btn.style.color = "black";
+    }
+</script>
+
+</body>
+</html>
